@@ -6,7 +6,7 @@
 // paying for. Ranking candidates by break distance, the top two
 // receive 15% and 10% of equity. Cut on a close under the 10-bar
 // low or 5% below cost; hold while price remains above the 12-bar
-// EMA. Decisions every second bar. Deterministic.
+// EMA. Decisions every second bar, fully deterministic.
 import { runBars, type OrderInput } from './vendor/makefun-bars.ts';
 
 const MAX_SLIPPAGE_BPS = 700;
