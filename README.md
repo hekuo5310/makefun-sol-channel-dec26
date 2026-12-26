@@ -2,7 +2,7 @@
 
 [![make.fun · u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc](https://make.fun/badge/u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc.svg)](https://make.fun/bounty/u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc?utm_source=github&utm_medium=readme&utm_campaign=u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc)
 
-My entry for the make.fun bounty **Clean Channel Break** (u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc), deadline 2026-12-27 08:00 Asia/Shanghai, $2.01 pool, 5 places paid.
+This is my submission for the make.fun bounty **Clean Channel Break** (u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc), closing 2026-12-27 08:00 Asia/Shanghai, with a $2.01 pool across 5 paid places.
 
 > 24-bar channel break with a strong close; cut under the 10-bar low or 5% below cost.
 

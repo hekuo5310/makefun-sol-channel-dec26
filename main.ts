@@ -1,16 +1,16 @@
 // Clean Channel Break — hourly SOL/USDC paper-trading bot.
 // Bounty: u-luna-dev-hourly-sol-usdc-paper-ec0ccdcc
 //
-// A close above the previous 24 bars' high, with the bar's range
-// confirming it (close in the top third of the bar), is a channel
-// break worth paying for. Candidates rank by break distance; the
-// best two get 15% and 10% of equity. Cut on a close under the
-// 10-bar low or 5% below cost; hold while price stays above the
-// 12-bar EMA. Decisions every second bar. Deterministic.
+// A close above the prior 24 bars' high, confirmed by the bar's
+// own range (closing in its top third), is a channel break worth
+// paying for. Ranking candidates by break distance, the top two
+// receive 15% and 10% of equity. Cut on a close under the 10-bar
+// low or 5% below cost; hold while price remains above the 12-bar
+// EMA. Decisions every second bar. Deterministic.
 import { runBars, type OrderInput } from './vendor/makefun-bars.ts';
 
 const MAX_SLIPPAGE_BPS = 700;
-const HISTORY = 120; // bars kept per symbol, plenty for every window
+const HISTORY = 120; // bars retained per symbol, enough for each window
 
 type Bars = { closes: number[]; highs: number[]; lows: number[] };
 const history = new Map<string, Bars>();
@@ -55,10 +55,10 @@ function rsi(closes: number[], period: number): number {
   return 100 - 100 / (1 + gains / losses);
 }
 
-// Turn target weights into orders. Cut symbols are sold in full;
-// the rest are trimmed or topped up toward their target. Buys are
-// sized from cash on hand only, and moves smaller than 1.2% of
-// equity are treated as dust so fees do not eat the edge.
+// Convert target weights to orders. Cut symbols sell out entirely;
+// others are trimmed or topped up toward target. Buys draw only on
+// cash in hand, and moves under 1.2% of equity count as dust, so
+// fees do not consume the edge.
 function ordersToward(
   state: any,
   targets: Map<string, number>,
